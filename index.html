@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Targeted Trajectory Repair for Failure-Aware Demonstration Augmentation (AAAI 2027). Project website with paper, method overview, simulation repair demos, and real-world Franka FR3 evaluations.">
+  <meta name="theme-color" content="#f8f9f6">
+  <title>Targeted Trajectory Repair for Failure-Aware Demonstration Augmentation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#top">
+        <span class="brand-mark">TTR</span>
+        <span>Targeted Trajectory Repair</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#sim-demos">Sim Repairs</a>
+        <a href="#real-robot">Real Robot</a>
+        <a href="#results">Results</a>
+        <a href="#release">Roadmap</a>
+        <a href="#bibtex">BibTeX</a>
+        <a class="nav-pill" href="paper/TTR_AAAI2027.pdf">Paper PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="venue-badge">Accepted to AAAI 2027 &middot; Main Technical Track</div>
+        <h1>Targeted Trajectory Repair for Failure-Aware Demonstration Augmentation</h1>
+        <p class="authors">
+          <strong>Xinyang Sui</strong>, Kuifan Chen, Mingyang Li, Haofan Xu, Xinzhe Chen, Haowen Sun,<br>
+          Tianyang Wu, Chenyang Miao, Qiongjie Cui, Xingyu Chen, Zeyang Liu<sup>&dagger;</sup>, Xuguang Lan<sup>&dagger;</sup>
+        </p>
+        <p class="affiliation">
+          State Key Laboratory of Human-Machine Hybrid Augmented Intelligence,<br>
+          Institute of Artificial Intelligence and Robotics, Xi&rsquo;an Jiaotong University
+        </p>
+        <p class="author-notes"><sup>&dagger;</sup> Corresponding authors</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="paper/TTR_AAAI2027.pdf">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm4 18H6V4h7v5h5z"/></svg>
+            Paper + Appendix (PDF)
+          </a>
+          <span class="btn btn-muted" title="Submitted to arXiv (submit/8559572), identifier pending announcement">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+            arXiv (Pending Announcement)
+          </span>
+          <a class="btn" href="https://github.com/ScholarsLab-Sui/Targeted-Trajectory-Repair">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub Repo (Demos &amp; Roadmap)
+          </a>
+          <a class="btn" href="#bibtex">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/></svg>
+            BibTeX
+          </a>
+        </div>
+
+        <div class="notice-grid">
+          <div class="notice-card thanks">
+            <p class="notice-title">Thank You for Your Interest &amp; Encouragement</p>
+            <p>
+              We sincerely thank the researchers and domain experts who have followed our work and shared encouraging feedback. Many colleagues noted that turning policy failures into targeted local repairs is an intuitive and inspiring direction—your encouragement motivates us to keep pushing this line of research forward.
+            </p>
+          </div>
+          <div class="notice-card roadmap">
+            <p class="notice-title">Code &amp; Next-Generation Release Notice</p>
+            <p>
+              This repository currently hosts our <strong>paper, methodology visuals, simulation repair demos, and real-world FR3 evaluation videos</strong> (no source code yet). We are actively refining the pipeline and extending TTR to <strong>additional robot embodiments</strong>; once our follow-up work is accepted, we will open-source the complete codebase together.
+            </p>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="assets/figures/motivation.png" alt="Motivation of Targeted Trajectory Repair compared with whole-trajectory augmentation.">
+          <figcaption>
+            <strong>Why Targeted Trajectory Repair?</strong> Whole-trajectory augmentation (e.g., MimicGen, DemoGen) repeats behaviors across entire trajectories regardless of policy weaknesses. TTR exposes residual policy failures in task-matched physics simulation, localizes where execution begins to deviate, and generates successful repair suffixes only around recoverable failure neighborhoods.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="abstract">
+      <div class="container">
+        <p class="section-label">Abstract</p>
+        <h2>Failure-Aware Demonstration Augmentation</h2>
+        <div class="abstract-box">
+          <p>
+            Demonstration augmentation supports learning robot manipulation policies from a small set of successful demonstrations. These methods transfer complete trajectories to new object poses or scene configurations, improving spatial generalization while reducing data collection cost. However, existing augmentation methods generate additional data independently of the policy&rsquo;s learning progress, leading much of the added data to repeat behaviors the policy has already learned while adding little data to the task phases it performs poorly. We propose <strong>Targeted Trajectory Repair (TTR)</strong>, a failure-aware demonstration augmentation framework that uses policy failures exposed in simulation to guide targeted repair generation. TTR rolls out an initial policy in task-matched physics simulation, uses a learnable Score Policy to localize where failed executions begin to deviate, and selects recoverable states preceding these failures. A motion planner then generates task-completing repair suffixes from the selected states. Only successful repairs are retained and combined with the original and augmented demonstrations for weighted retraining before deployment on the real robot. Experiments on 18 manipulation tasks across ManiSkill3, robosuite, and a real Franka Research 3 platform show that TTR improves task success under matched numbers of demonstrations and training strategies, with larger gains on tasks involving localized contact and alignment errors.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="method">
+      <div class="container">
+        <p class="section-label">01 / Method</p>
+        <h2>Three-Stage Targeted Repair Pipeline</h2>
+        <p class="lead">
+          TTR turns initial policy rollouts into diagnostic signals, concentrating new successful supervision on the exact contact and alignment bottlenecks where the policy fails.
+        </p>
+
+        <figure class="figure-card">
+          <img src="assets/figures/method_pipeline.png" alt="Three-stage pipeline of Targeted Trajectory Repair.">
+          <figcaption>
+            <strong>Pipeline overview.</strong> (1) Train an initial policy with whole-trajectory augmentation and roll it out in task-matched simulation. (2) Localize failures via a success-only Score Policy and time-varying conformal band. (3) Select recoverable start states, generate successful repair suffixes, and retrain with temporally decayed weights around the divergence step.
+          </figcaption>
+        </figure>
+
+        <div class="stage-grid">
+          <div class="stage-card">
+            <span class="stage-num">Stage 1</span>
+            <h3>Initial Augmentation &amp; Rollout</h3>
+            <p>
+              Transfer object-centric skill segments and reconnect free-space motions to train an initial policy &pi;<sub>&theta;0</sub>, then roll it out in task-matched physics simulation to expose residual failures.
+            </p>
+          </div>
+          <div class="stage-card">
+            <span class="stage-num">Stage 2</span>
+            <h3>Success-Calibrated Localization</h3>
+            <p>
+              Fit a lightweight flow-matching Score Policy solely on successful features &varphi;<sub>i,k</sub> and calibrate a time-varying upper conformal band U(k) on held-out successes to detect the first deviation k<sub>f,i</sub>.
+            </p>
+          </div>
+          <div class="stage-card">
+            <span class="stage-num">Stage 3</span>
+            <h3>Targeted Repair &amp; Retraining</h3>
+            <p>
+              Rank failures by density, proximity, and stage prior, backtrack to a recoverable snapshot k<sub>r,i</sub>, retain only successful repair suffixes, and retrain with exponentially decayed repair weights.
+            </p>
+          </div>
+        </div>
+
+        <div class="figure-grid-2">
+          <figure class="figure-card">
+            <img src="assets/figures/bottleneck_supervision.png" alt="StackCube bottleneck supervision and score localization curves.">
+            <figcaption>
+              <strong>StackCube bottleneck analysis.</strong> (a) Successful vs. failed late-stage state distributions. (b) Accepted TTR repair states clustering around failure neighborhoods. (c) Distance to nearest success before/after repair. (d) Score Policy anomaly curves with calibrated conformal boundary.
+            </figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="assets/figures/representation_module.png" alt="Representation Module for the Score Policy.">
+            <figcaption>
+              <strong>Representation Module.</strong> Encodes camera views, robot proprioception, and action context at each policy decision chunk into &varphi;<sub>i,k</sub> for failure localization without requiring failure labels.
+            </figcaption>
+          </figure>
+        </div>
+
+        <figure class="strip-figure">
+          <img src="assets/figures/repair_visualization.png" alt="Repair visualization in the simulated Ring Placement task.">
+          <figcaption>
+            <strong>Simulated Ring Placement repair visualization.</strong> Top row: initial policy rollout failing near alignment (red). Bottom row: TTR restores an earlier recoverable snapshot (green) and generates a task-completing suffix without retaining failed actions.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="sim-demos">
+      <div class="container tab-group">
+        <p class="section-label">02 / Simulation Repair Demos</p>
+        <h2>Failure Localization &amp; Suffix Repair Across Simulators</h2>
+        <p class="lead">
+          Side-by-side comparisons showing initial policy failures alongside TTR&rsquo;s localized backtracking and successful repair continuations in ManiSkill3, robosuite, and Isaac Sim.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Simulator demos">
+          <button class="tab-btn active" type="button" data-tab="maniskill">ManiSkill3 &middot; StackCube</button>
+          <button class="tab-btn" type="button" data-tab="robosuite">robosuite &middot; Threading</button>
+          <button class="tab-btn" type="button" data-tab="isaac">Isaac Sim &middot; Pick Banana</button>
+          <button class="tab-btn" type="button" data-tab="sim-suites">All 12 Benchmark Tasks</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="maniskill">
+          <div class="video-compare-grid three">
+            <div class="video-card">
+              <video src="assets/videos/sim/ms_stackcube_seed3129_fail.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge fail">Initial Policy Failure</span>
+                <h4>Seed 3129 &middot; Failed Rollout</h4>
+                <p>Policy misses late-stage cube alignment and drops the red block (warning localized at step 55).</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/ms_stackcube_seed3129_repair.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge repair">TTR Repair Suffix</span>
+                <h4>Seed 3129 &middot; Backtracked Repair (Start = 53)</h4>
+                <p>Restores state before failure onset and plans a clean grasping and stacking suffix with MPlib.</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/ms_stackcube_seed3129_full_spliced.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge repair">Verified Continuation</span>
+                <h4>Seed 3129 &middot; Prefix + Repaired Suffix</h4>
+                <p>Only the successful suffix is retained for weighted retraining; failed suffix actions are discarded.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="video-compare-grid" style="margin-top: 18px;">
+            <div class="video-card">
+              <video src="assets/videos/sim/ms_stackcube_seed3156_fail.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge fail">Initial Policy Failure</span>
+                <h4>Seed 3156 &middot; Failed Rollout</h4>
+                <p>Another spatial configuration where initial policy execution fails during cube placement.</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/ms_stackcube_seed3156_repair.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge repair">TTR Repair Suffix</span>
+                <h4>Seed 3156 &middot; Repaired Stacking Suffix</h4>
+                <p>Localized backtracking recovers from the pre-deviation state to complete the stack.</p>
+              </div>
+            </div>
+          </div>
+
+          <figure class="strip-figure">
+            <img src="assets/figures/maniskill_keyframes_strip.png" alt="StackCube failure localization and repair keyframe strip.">
+            <figcaption>
+              <strong>Keyframe progression (Seed 3129).</strong> (1) Failed terminal state &rarr; (2) FAIL-Detect warning at step 55 and repair-start selection at step 53 &rarr; (3) Successful repair completion.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="tab-panel" data-panel="robosuite">
+          <div class="video-compare-grid">
+            <div class="video-card">
+              <video src="assets/videos/sim/robosuite_threading_demo7_fail.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge fail">Initial Policy Failure</span>
+                <h4>Threading D0 &middot; Failed Rollout (Demo 7)</h4>
+                <p>Deviation localized at warning step 273; selector picks recoverable repair-start step 100.</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/robosuite_threading_demo7_repair.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge repair">TTR Repaired Suffix</span>
+                <h4>Threading D0 &middot; Repaired Continuation (From Step 100)</h4>
+                <p>Generates a successful 72-step insertion continuation from the restored simulation state.</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/robosuite_threading_demo0_fail.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge fail">Initial Policy Failure</span>
+                <h4>Threading D0 &middot; Failed Rollout (Demo 0)</h4>
+                <p>Deviation localized at warning step 270; selector backtracks to repair-start step 80.</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/robosuite_threading_demo0_repair.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge repair">TTR Repaired Suffix</span>
+                <h4>Threading D0 &middot; Repaired Continuation (From Step 80)</h4>
+                <p>Recovers alignment and successfully threads the needle through the ring.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="isaac">
+          <div class="video-compare-grid three">
+            <div class="video-card">
+              <video src="assets/videos/sim/isaac_banana_fail.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge fail">Initial Policy Failure</span>
+                <h4>Pick Banana &middot; Failed Policy Rollout</h4>
+                <p>Image-based initial policy misses grasp alignment in the task-matched Isaac Sim scene.</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/isaac_banana_repair_suffix.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge repair">TTR Repair Suffix</span>
+                <h4>Pick Banana &middot; Replanned Repair Suffix</h4>
+                <p>cuRobo + IK primitives replan from the restored pre-grasp snapshot (step 39) to complete placement.</p>
+              </div>
+            </div>
+            <div class="video-card">
+              <video src="assets/videos/sim/isaac_banana_composite.mp4" controls loop muted playsinline preload="metadata"></video>
+              <div class="video-meta">
+                <span class="video-badge repair">Full Execution Preview</span>
+                <h4>Pick Banana &middot; Composite Rollout</h4>
+                <p>End-to-end visualization showing the valid prefix seamlessly followed by the repaired suffix.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="sim-suites">
+          <div class="video-compare-grid">
+            <figure class="figure-card">
+              <img src="assets/figures/sim_maniskill_tasks.png" alt="Six ManiSkill3 evaluation tasks.">
+              <figcaption>
+                <strong>ManiSkill3 (6 tasks):</strong> PickCube, PushCube, StackCube, PullCube, PokeCube, PushT (10 &rarr; 100 demos).
+              </figcaption>
+            </figure>
+            <figure class="figure-card">
+              <img src="assets/figures/sim_robosuite_tasks.png" alt="Six robosuite D1 evaluation tasks.">
+              <figcaption>
+                <strong>robosuite D1 (6 tasks):</strong> Square, Stack, Threading, Coffee, Hammer Cleanup, Kitchen (10 &rarr; 1000 demos).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="real-robot">
+      <div class="container">
+        <p class="section-label">03 / Real-World Experiments</p>
+        <h2>Franka Research 3 Deployment Across 6 Tabletop Tasks</h2>
+        <p class="lead">
+          Policies retrained with offline simulation repairs transfer directly to a real 7-DoF Franka FR3 robot with front and wrist RealSense D435 cameras, achieving <strong>85.8%</strong> average success across 162 physical trials (27 trials per task over a 3&times;3 grid).
+        </p>
+
+        <div class="real-grid">
+          <div class="video-card wide">
+            <video src="assets/videos/real/cup_hanging.mp4" controls loop muted playsinline preload="metadata"></video>
+            <div class="video-meta">
+              <span class="stat-line">TTR 88.9% &nbsp;|&nbsp; DG 63.0% &nbsp;|&nbsp; MG 37.0%</span>
+              <h4>Cup Hanging</h4>
+              <p>Contact-rich alignment of the cup handle onto a narrow rack hook.</p>
+            </div>
+          </div>
+          <div class="video-card wide">
+            <video src="assets/videos/real/flower_insertion.mp4" controls loop muted playsinline preload="metadata"></video>
+            <div class="video-meta">
+              <span class="stat-line">TTR 81.5% &nbsp;|&nbsp; DG 66.7% &nbsp;|&nbsp; MG 37.0%</span>
+              <h4>Flower Insertion</h4>
+              <p>Tight-clearance insertion requiring accurate late-stage orientation.</p>
+            </div>
+          </div>
+          <div class="video-card wide">
+            <video src="assets/videos/real/stack_cube.mp4" controls loop muted playsinline preload="metadata"></video>
+            <div class="video-meta">
+              <span class="stat-line">TTR 85.2% &nbsp;|&nbsp; DG 40.7% &nbsp;|&nbsp; MG 44.4%</span>
+              <h4>StackCube</h4>
+              <p>Pick-and-stack manipulation under spatial grid perturbations.</p>
+            </div>
+          </div>
+          <div class="video-card wide">
+            <video src="assets/videos/real/pick_banana_to_plate.mp4" controls loop muted playsinline preload="metadata"></video>
+            <div class="video-meta">
+              <span class="stat-line">TTR 100.0% &nbsp;|&nbsp; DG 88.9% &nbsp;|&nbsp; MG 70.4%</span>
+              <h4>Pick Banana to Plate</h4>
+              <p>Grasp, transfer, and place onto a target plate across 27 trials.</p>
+            </div>
+          </div>
+          <div class="video-card wide">
+            <video src="assets/videos/real/ring_placement.mp4" controls loop muted playsinline preload="metadata"></video>
+            <div class="video-meta">
+              <span class="stat-line">TTR 88.9% &nbsp;|&nbsp; DG 77.8% &nbsp;|&nbsp; MG 51.9%</span>
+              <h4>Ring Placement</h4>
+              <p>Peg-ring alignment where small terminal pose errors cause missed placements.</p>
+            </div>
+          </div>
+          <div class="video-card wide">
+            <video src="assets/videos/real/drawer_pull_and_place.mp4" controls loop muted playsinline preload="metadata"></video>
+            <div class="video-meta">
+              <span class="stat-line">TTR 70.4% &nbsp;|&nbsp; DG 37.0% &nbsp;|&nbsp; MG 14.8%</span>
+              <h4>Drawer Pull-and-Place</h4>
+              <p>Articulated drawer opening followed by multi-stage object placement inside.</p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="strip-figure">
+          <img src="assets/figures/real_world_tasks.png" alt="Real-world evaluation suite on Franka Research 3.">
+          <figcaption>
+            <strong>Real-world evaluation suite.</strong> Six tabletop tasks evaluated on a Franka Research 3 platform over a 3&times;3 workspace grid (5 cm spacing, 3 trials per grid position).
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="results">
+      <div class="container tab-group">
+        <p class="section-label">04 / Quantitative Results</p>
+        <h2>Benchmark &amp; Ablation Summary</h2>
+        <p class="lead">
+          All comparisons use matched total demonstration counts and identical policy architectures and training schedules.
+        </p>
+
+        <div class="tabs" role="tablist" aria-label="Result tables">
+          <button class="tab-btn active" type="button" data-tab="tab1">Table 1 &middot; Simulation (12 Tasks)</button>
+          <button class="tab-btn" type="button" data-tab="tab2">Table 2 &middot; Component Ablations</button>
+          <button class="tab-btn" type="button" data-tab="tab3">Table 3 &middot; Real FR3 (6 Tasks)</button>
+        </div>
+
+        <div class="tab-panel active" data-panel="tab1">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th colspan="2">StackCube</th>
+                  <th colspan="2">PullCube</th>
+                  <th colspan="2">PickCube</th>
+                  <th colspan="2">PushCube</th>
+                  <th colspan="2">PokeCube</th>
+                  <th colspan="2">PushT</th>
+                </tr>
+                <tr>
+                  <th>State</th><th>Image</th>
+                  <th>State</th><th>Image</th>
+                  <th>State</th><th>Image</th>
+                  <th>State</th><th>Image</th>
+                  <th>State</th><th>Image</th>
+                  <th>State</th><th>Image</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><td colspan="13">ManiSkill3 (10 &rarr; 100 demos, DP)</td></tr>
+                <tr>
+                  <td>Source</td>
+                  <td>34.3&plusmn;3.8</td><td>19.0&plusmn;3.0</td>
+                  <td>19.0&plusmn;4.4</td><td>8.3&plusmn;2.1</td>
+                  <td>24.3&plusmn;2.1</td><td>11.7&plusmn;3.1</td>
+                  <td>37.3&plusmn;4.5</td><td>13.0&plusmn;2.6</td>
+                  <td>9.7&plusmn;2.5</td><td>3.7&plusmn;2.1</td>
+                  <td>5.7&plusmn;3.1</td><td>3.3&plusmn;1.5</td>
+                </tr>
+                <tr>
+                  <td>MimicGen (MG)</td>
+                  <td>81.3&plusmn;2.1</td><td>52.3&plusmn;2.5</td>
+                  <td>48.0&plusmn;2.6</td><td>38.0&plusmn;2.6</td>
+                  <td>91.0&plusmn;1.7</td><td>68.0&plusmn;3.0</td>
+                  <td>86.3&plusmn;2.1</td><td>36.0&plusmn;3.5</td>
+                  <td>35.0&plusmn;2.6</td><td>29.3&plusmn;2.1</td>
+                  <td>28.0&plusmn;2.6</td><td>8.3&plusmn;2.1</td>
+                </tr>
+                <tr>
+                  <td>DemoGen (DG)</td>
+                  <td>85.0&plusmn;2.0</td><td>58.0&plusmn;2.6</td>
+                  <td>45.7&plusmn;2.9</td><td>35.3&plusmn;2.9</td>
+                  <td>95.0&plusmn;1.7</td><td>73.0&plusmn;2.6</td>
+                  <td>84.0&plusmn;2.0</td><td>39.0&plusmn;2.6</td>
+                  <td>38.3&plusmn;2.1</td><td>28.0&plusmn;2.0</td>
+                  <td>32.3&plusmn;2.5</td><td>11.0&plusmn;2.0</td>
+                </tr>
+                <tr class="ttr-row">
+                  <td>TTR (Ours)</td>
+                  <td>91.0&plusmn;1.7</td><td>72.3&plusmn;2.1</td>
+                  <td>59.0&plusmn;1.7</td><td>50.3&plusmn;2.1</td>
+                  <td>98.7&plusmn;1.2</td><td>86.0&plusmn;2.0</td>
+                  <td>93.0&plusmn;1.7</td><td>48.3&plusmn;2.5</td>
+                  <td>45.0&plusmn;2.0</td><td>42.0&plusmn;2.0</td>
+                  <td>47.0&plusmn;2.6</td><td>26.0&plusmn;2.0</td>
+                </tr>
+                <tr class="group-row"><td colspan="13">robosuite D1 (10 &rarr; 1000 demos, BC-RNN)</td></tr>
+                <tr>
+                  <th>Method</th>
+                  <th colspan="2">Square</th>
+                  <th colspan="2">Stack</th>
+                  <th colspan="2">Threading</th>
+                  <th colspan="2">Coffee</th>
+                  <th colspan="2">Hammer Cleanup</th>
+                  <th colspan="2">Kitchen</th>
+                </tr>
+                <tr>
+                  <td>Source</td>
+                  <td>17.7&plusmn;2.5</td><td>9.3&plusmn;3.1</td>
+                  <td>38.0&plusmn;3.6</td><td>24.3&plusmn;3.1</td>
+                  <td>8.3&plusmn;3.1</td><td>3.7&plusmn;1.5</td>
+                  <td>42.7&plusmn;3.5</td><td>29.0&plusmn;4.0</td>
+                  <td>63.3&plusmn;4.0</td><td>44.0&plusmn;3.6</td>
+                  <td>41.3&plusmn;4.0</td><td>30.0&plusmn;3.6</td>
+                </tr>
+                <tr>
+                  <td>MimicGen (MG)</td>
+                  <td>81.7&plusmn;3.8</td><td>67.7&plusmn;2.5</td>
+                  <td>98.7&plusmn;1.2</td><td>98.0&plusmn;2.0</td>
+                  <td>76.0&plusmn;4.4</td><td>69.7&plusmn;3.1</td>
+                  <td>96.3&plusmn;1.5</td><td>94.0&plusmn;1.7</td>
+                  <td>69.7&plusmn;2.9</td><td>55.7&plusmn;3.5</td>
+                  <td>80.0&plusmn;4.4</td><td>72.3&plusmn;3.2</td>
+                </tr>
+                <tr>
+                  <td>DemoGen (DG)</td>
+                  <td>76.3&plusmn;4.5</td><td>64.0&plusmn;3.6</td>
+                  <td>98.3&plusmn;1.5</td><td>95.7&plusmn;2.1</td>
+                  <td>69.7&plusmn;4.6</td><td>63.3&plusmn;2.3</td>
+                  <td>91.0&plusmn;3.0</td><td>88.3&plusmn;2.1</td>
+                  <td>76.3&plusmn;4.0</td><td>62.0&plusmn;4.6</td>
+                  <td>86.3&plusmn;3.8</td><td>77.7&plusmn;2.9</td>
+                </tr>
+                <tr class="ttr-row">
+                  <td>TTR (Ours)</td>
+                  <td>88.0&plusmn;3.5</td><td>73.7&plusmn;3.2</td>
+                  <td>99.3&plusmn;0.6</td><td>99.0&plusmn;1.0</td>
+                  <td>84.3&plusmn;4.2</td><td>78.0&plusmn;3.6</td>
+                  <td>98.0&plusmn;1.7</td><td>96.7&plusmn;2.5</td>
+                  <td>83.7&plusmn;4.0</td><td>70.3&plusmn;2.3</td>
+                  <td>92.3&plusmn;3.1</td><td>85.0&plusmn;2.6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Success rates (%) averaged over 3 random seeds (100 evaluation episodes per seed).</p>
+        </div>
+
+        <div class="tab-panel" data-panel="tab2">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task</th>
+                  <th>TTR</th>
+                  <th>Success Rollouts</th>
+                  <th>Full Splice</th>
+                  <th>w/o CP Calib</th>
+                  <th>w/o Selector</th>
+                  <th>w/o Weight</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="group-row"><td colspan="7">ManiSkill3</td></tr>
+                <tr><td>StackCube</td><td><strong>91.0&plusmn;1.7</strong></td><td>79.7&plusmn;3.1</td><td>86.3&plusmn;2.9</td><td>80.7&plusmn;3.2</td><td>82.0&plusmn;2.6</td><td>86.7&plusmn;2.3</td></tr>
+                <tr><td>PickCube</td><td><strong>98.7&plusmn;1.2</strong></td><td>94.3&plusmn;3.8</td><td>93.0&plusmn;1.7</td><td>92.0&plusmn;4.4</td><td>91.7&plusmn;3.5</td><td>95.7&plusmn;2.5</td></tr>
+                <tr><td>PushCube</td><td><strong>93.0&plusmn;1.7</strong></td><td>87.0&plusmn;3.6</td><td>86.7&plusmn;2.1</td><td>84.7&plusmn;4.2</td><td>86.3&plusmn;4.7</td><td>89.3&plusmn;3.1</td></tr>
+                <tr class="group-row"><td colspan="7">robosuite</td></tr>
+                <tr><td>Square</td><td><strong>88.0&plusmn;3.5</strong></td><td>79.0&plusmn;4.6</td><td>81.7&plusmn;2.5</td><td>78.3&plusmn;3.8</td><td>81.0&plusmn;4.4</td><td>83.7&plusmn;3.5</td></tr>
+                <tr><td>Stack</td><td><strong>99.3&plusmn;0.6</strong></td><td>96.7&plusmn;2.5</td><td>94.7&plusmn;2.1</td><td>94.0&plusmn;3.0</td><td>94.3&plusmn;2.1</td><td>97.3&plusmn;1.5</td></tr>
+                <tr><td>Threading</td><td><strong>84.3&plusmn;4.2</strong></td><td>79.7&plusmn;2.5</td><td>76.0&plusmn;4.0</td><td>77.3&plusmn;3.8</td><td>74.7&plusmn;3.5</td><td>78.7&plusmn;3.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Conformal calibration and repair-start selection contribute the largest improvements, while suffix-only retention and temporal weighting provide consistent gains.</p>
+        </div>
+
+        <div class="tab-panel" data-panel="tab3">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Task (27 physical trials each)</th>
+                  <th>MimicGen (MG)</th>
+                  <th>DemoGen (DG)</th>
+                  <th>TTR (Ours)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Cup Hanging</td><td>37.0</td><td>63.0</td><td><strong>88.9</strong></td></tr>
+                <tr><td>Flower Insertion</td><td>37.0</td><td>66.7</td><td><strong>81.5</strong></td></tr>
+                <tr><td>StackCube</td><td>44.4</td><td>40.7</td><td><strong>85.2</strong></td></tr>
+                <tr><td>Pick Banana to Plate</td><td>70.4</td><td>88.9</td><td><strong>100.0</strong></td></tr>
+                <tr><td>Ring Placement</td><td>51.9</td><td>77.8</td><td><strong>88.9</strong></td></tr>
+                <tr><td>Drawer Pull-and-Place</td><td>14.8</td><td>37.0</td><td><strong>70.4</strong></td></tr>
+                <tr class="ttr-row"><td>Average across 6 tasks</td><td>42.6</td><td>62.4</td><td>85.8</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Real-world success rates (%) evaluated on a Franka Research 3 robot over 9 workspace grid positions &times; 3 trials per position.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="release">
+      <div class="container">
+        <p class="section-label">05 / Release Status</p>
+        <h2>Open-Source &amp; Embodiment Generalization Roadmap</h2>
+        <div class="roadmap-box">
+          <h3>Code Release Plan</h3>
+          <p>
+            Thank you again to all researchers and domain experts who reached out regarding TTR and its codebase! At present, this repository publishes the paper, methodology diagrams, simulation repair demonstrations, and real-robot evaluation videos without source code yet.
+          </p>
+          <ul>
+            <li><strong>Ongoing Improvements:</strong> We are actively polishing and refactoring the full TTR training, Score Policy calibration, and simulation repair pipeline.</li>
+            <li><strong>Multi-Embodiment Generalization:</strong> We are preparing an extended version of the framework designed to generalize cleanly across additional robot embodiments and manipulation setups.</li>
+            <li><strong>Joint Open-Source Release:</strong> Once our newest follow-up work is accepted, we will open-source the complete, unified codebase together in this repository.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bibtex">
+      <div class="container">
+        <p class="section-label">Citation</p>
+        <h2>BibTeX</h2>
+        <div class="bibtex-wrap">
+          <button class="copy-btn" id="copy-bibtex-btn" type="button">Copy</button>
+          <pre id="bibtex-code">@inproceedings{sui2027ttr,
+  title     = {Targeted Trajectory Repair for Failure-Aware Demonstration Augmentation},
+  author    = {Sui, Xinyang and Chen, Kuifan and Li, Mingyang and Xu, Haofan and Chen, Xinzhe and Sun, Haowen and Wu, Tianyang and Miao, Chenyang and Cui, Qiongjie and Chen, Xingyu and Liu, Zeyang and Lan, Xuguang},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Targeted Trajectory Repair (TTR) &middot; AAAI 2027 &middot;
+      <a href="https://scholarslab-sui.github.io/">Xinyang Sui</a> &middot;
+      <a href="https://github.com/ScholarsLab-Sui/Targeted-Trajectory-Repair">GitHub Repository</a>
+    </div>
+  </footer>
+</body>
+</html>
