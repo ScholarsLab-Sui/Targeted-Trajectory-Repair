@@ -53,9 +53,9 @@ Existing demonstration augmentation methods (e.g., MimicGen, DemoGen) generate a
   - `ring_placement.mp4` (**88.9%** vs. MG 51.9% / DG 77.8%)
   - `drawer_pull_and_place.mp4` (**70.4%** vs. MG 14.8% / DG 37.0%)
 - **Simulation Failure Localization & Repair Videos (`assets/videos/sim/`)**:
-  - **ManiSkill3 (`StackCube`)**: Initial policy failure vs. localized repair & spliced execution (`seed3129`, `seed3156`)
-  - **robosuite (`Threading`)**: Initial rollout failures (`demo_0`, `demo_7`) vs. repaired continuations
-  - **Isaac Sim (`Pick Banana`)**: Initial policy failure vs. cuRobo + IK replanned repair suffix & composite trajectory
+  - **ManiSkill3 (`StackCube`)**: Initial policy failure vs. localized repair &amp; spliced execution
+  - **robosuite (`Threading`)**: Initial rollout failures vs. repaired continuations
+  - **Isaac Sim (`Pick Banana`)**: Initial policy failure vs. cuRobo + IK replanned repair suffix &amp; composite trajectory
 - **Full Interactive Showcase**: Browse side-by-side videos, ablations, and full benchmark tables on our **[Project Website](https://scholarslab-sui.github.io/Targeted-Trajectory-Repair/)**.
 
 ---

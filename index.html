@@ -159,46 +159,27 @@
         <div class="tab-panel active" data-panel="maniskill">
           <div class="video-compare-grid three">
             <div class="video-card">
-              <video src="assets/videos/sim/ms_stackcube_seed3129_fail.mp4" controls loop muted playsinline preload="metadata"></video>
+              <video src="assets/videos/sim/ms_stackcube_fail.mp4" controls loop muted playsinline preload="metadata"></video>
               <div class="video-meta">
                 <span class="video-badge fail">Initial Policy Failure</span>
-                <h4>Seed 3129 &middot; Failed Rollout</h4>
-                <p>Policy misses late-stage cube alignment and drops the red block (warning localized at step 55).</p>
+                <h4>StackCube &middot; Failed Rollout</h4>
+                <p>The initial policy misses late-stage cube alignment and fails to stack the red block.</p>
               </div>
             </div>
             <div class="video-card">
-              <video src="assets/videos/sim/ms_stackcube_seed3129_repair.mp4" controls loop muted playsinline preload="metadata"></video>
+              <video src="assets/videos/sim/ms_stackcube_repair.mp4" controls loop muted playsinline preload="metadata"></video>
               <div class="video-meta">
                 <span class="video-badge repair">TTR Repair Suffix</span>
-                <h4>Seed 3129 &middot; Backtracked Repair (Start = 53)</h4>
-                <p>Restores state before failure onset and plans a clean grasping and stacking suffix with MPlib.</p>
+                <h4>StackCube &middot; Backtracked Repair</h4>
+                <p>Restores a recoverable pre-deviation state and generates a clean stacking suffix with MPlib.</p>
               </div>
             </div>
             <div class="video-card">
-              <video src="assets/videos/sim/ms_stackcube_seed3129_full_spliced.mp4" controls loop muted playsinline preload="metadata"></video>
+              <video src="assets/videos/sim/ms_stackcube_spliced.mp4" controls loop muted playsinline preload="metadata"></video>
               <div class="video-meta">
                 <span class="video-badge repair">Verified Continuation</span>
-                <h4>Seed 3129 &middot; Prefix + Repaired Suffix</h4>
-                <p>Only the successful suffix is retained for weighted retraining; failed suffix actions are discarded.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="video-compare-grid" style="margin-top: 18px;">
-            <div class="video-card">
-              <video src="assets/videos/sim/ms_stackcube_seed3156_fail.mp4" controls loop muted playsinline preload="metadata"></video>
-              <div class="video-meta">
-                <span class="video-badge fail">Initial Policy Failure</span>
-                <h4>Seed 3156 &middot; Failed Rollout</h4>
-                <p>Another spatial configuration where initial policy execution fails during cube placement.</p>
-              </div>
-            </div>
-            <div class="video-card">
-              <video src="assets/videos/sim/ms_stackcube_seed3156_repair.mp4" controls loop muted playsinline preload="metadata"></video>
-              <div class="video-meta">
-                <span class="video-badge repair">TTR Repair Suffix</span>
-                <h4>Seed 3156 &middot; Repaired Stacking Suffix</h4>
-                <p>Localized backtracking recovers from the pre-deviation state to complete the stack.</p>
+                <h4>StackCube &middot; Repaired Execution</h4>
+                <p>Only the successful repair suffix is retained for weighted retraining; failed suffix actions are discarded.</p>
               </div>
             </div>
           </div>
@@ -206,7 +187,7 @@
           <figure class="strip-figure">
             <img src="assets/figures/maniskill_keyframes_strip.png" alt="StackCube failure localization and repair keyframe strip.">
             <figcaption>
-              <strong>Keyframe progression (Seed 3129).</strong> (1) Failed terminal state &rarr; (2) FAIL-Detect warning at step 55 and repair-start selection at step 53 &rarr; (3) Successful repair completion.
+              <strong>Keyframe progression on StackCube.</strong> (1) Failed terminal state &rarr; (2) Score Policy failure localization and repair-start backtracking &rarr; (3) Successful repair completion.
             </figcaption>
           </figure>
         </div>
@@ -217,32 +198,32 @@
               <video src="assets/videos/sim/robosuite_threading_demo7_fail.mp4" controls loop muted playsinline preload="metadata"></video>
               <div class="video-meta">
                 <span class="video-badge fail">Initial Policy Failure</span>
-                <h4>Threading D0 &middot; Failed Rollout (Demo 7)</h4>
-                <p>Deviation localized at warning step 273; selector picks recoverable repair-start step 100.</p>
+                <h4>Threading &middot; Failed Rollout (Case 1)</h4>
+                <p>Late-stage alignment deviation is localized before backtracking to a recoverable pre-insertion state.</p>
               </div>
             </div>
             <div class="video-card">
               <video src="assets/videos/sim/robosuite_threading_demo7_repair.mp4" controls loop muted playsinline preload="metadata"></video>
               <div class="video-meta">
                 <span class="video-badge repair">TTR Repaired Suffix</span>
-                <h4>Threading D0 &middot; Repaired Continuation (From Step 100)</h4>
-                <p>Generates a successful 72-step insertion continuation from the restored simulation state.</p>
+                <h4>Threading &middot; Repaired Continuation (Case 1)</h4>
+                <p>Generates a successful insertion continuation from the restored simulation state.</p>
               </div>
             </div>
             <div class="video-card">
               <video src="assets/videos/sim/robosuite_threading_demo0_fail.mp4" controls loop muted playsinline preload="metadata"></video>
               <div class="video-meta">
                 <span class="video-badge fail">Initial Policy Failure</span>
-                <h4>Threading D0 &middot; Failed Rollout (Demo 0)</h4>
-                <p>Deviation localized at warning step 270; selector backtracks to repair-start step 80.</p>
+                <h4>Threading &middot; Failed Rollout (Case 2)</h4>
+                <p>Score Policy flags the trajectory deviation and selects an earlier recoverable snapshot.</p>
               </div>
             </div>
             <div class="video-card">
               <video src="assets/videos/sim/robosuite_threading_demo0_repair.mp4" controls loop muted playsinline preload="metadata"></video>
               <div class="video-meta">
                 <span class="video-badge repair">TTR Repaired Suffix</span>
-                <h4>Threading D0 &middot; Repaired Continuation (From Step 80)</h4>
-                <p>Recovers alignment and successfully threads the needle through the ring.</p>
+                <h4>Threading &middot; Repaired Continuation (Case 2)</h4>
+                <p>Recovers tool alignment and successfully threads the needle through the ring.</p>
               </div>
             </div>
           </div>
@@ -263,7 +244,7 @@
               <div class="video-meta">
                 <span class="video-badge repair">TTR Repair Suffix</span>
                 <h4>Pick Banana &middot; Replanned Repair Suffix</h4>
-                <p>cuRobo + IK primitives replan from the restored pre-grasp snapshot (step 39) to complete placement.</p>
+                <p>cuRobo + IK primitives replan from the restored pre-grasp snapshot to complete placement.</p>
               </div>
             </div>
             <div class="video-card">
