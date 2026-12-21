@@ -6,8 +6,8 @@
 
 <p align="center">
   <a href="https://scholarslab-sui.github.io/Targeted-Trajectory-Repair/"><strong>Project Website</strong></a> &nbsp;·&nbsp;
-  <a href="paper/TTR_AAAI2027.pdf"><strong>Paper (PDF + Appendix)</strong></a> &nbsp;·&nbsp;
-  <a href="#code-release-roadmap"><strong>Release Roadmap</strong></a>
+  <strong>arXiv (Coming Soon)</strong> &nbsp;·&nbsp;
+  <a href="#code--release-roadmap"><strong>Release Roadmap</strong></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ Thank you for visiting and following **Targeted Trajectory Repair (TTR)**! We ar
 ## Code & Release Roadmap
 
 > **Note: Source code is not released in this repository yet.**  
-> This repository currently hosts the **project website, paper PDF (with full technical appendix), methodology figures, simulation repair demos, and real-world Franka Research 3 evaluation videos**.
+> This repository currently hosts the **project website, methodology figures, simulation repair demos, and real-world Franka Research 3 evaluation videos** (the full paper will be linked via arXiv once announced).
 >
 > We are actively refining the implementation and extending TTR to **additional robot embodiments and manipulation setups**. Once our follow-up work on broader embodiment generalization is accepted, we plan to **open-source the complete, unified codebase together** here. Please star or watch this repository for updates!
 
