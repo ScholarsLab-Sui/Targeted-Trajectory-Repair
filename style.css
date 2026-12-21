@@ -1,23 +1,24 @@
 :root {
-  --bg: #f8f9f6;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-alt: #f1f4ee;
-  --surface-warm: #faf6ee;
-  --ink: #1a231e;
-  --ink-muted: #515e57;
-  --accent: #1d5c46;
-  --accent-soft: #e6f0ec;
-  --accent-border: #bfd8cd;
-  --gold-soft: #fdf4dc;
-  --gold-border: #e5c97b;
-  --gold-ink: #6a4d0c;
-  --danger-soft: #fbeae8;
-  --danger-ink: #8e2820;
-  --border: #dde3dc;
-  --shadow-sm: 0 2px 10px rgba(26, 35, 30, 0.05);
-  --shadow-md: 0 10px 30px rgba(26, 35, 30, 0.08);
-  --radius: 14px;
-  --radius-sm: 9px;
+  --surface-alt: #f8fafc;
+  --surface-warm: #f8fafc;
+  --ink: #111827;
+  --ink-muted: #4b5563;
+  --accent: #1f2937;
+  --accent-link: #2563eb;
+  --accent-soft: #f3f4f6;
+  --accent-border: #d1d5db;
+  --gold-soft: #f8fafc;
+  --gold-border: #e5e7eb;
+  --gold-ink: #111827;
+  --danger-soft: #f3f4f6;
+  --danger-ink: #374151;
+  --border: #e5e7eb;
+  --shadow-sm: 0 1px 4px rgba(17, 24, 39, 0.04);
+  --shadow-md: 0 8px 24px rgba(17, 24, 39, 0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
   --max-w: 1120px;
 }
 
@@ -44,7 +45,7 @@ img, video {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-link);
   text-decoration: none;
 }
 
@@ -64,7 +65,7 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(248, 249, 246, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -176,7 +177,8 @@ a:hover {
 }
 
 .authors strong {
-  color: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .affiliation {
@@ -320,7 +322,7 @@ a:hover {
 }
 
 .section.alt {
-  background: var(--surface);
+  background: var(--surface-alt);
 }
 
 .section-label {
@@ -368,10 +370,11 @@ a:hover {
 }
 
 .stage-card {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 .stage-num {
@@ -590,21 +593,21 @@ thead th {
 }
 
 tr.group-row td {
-  background: #f5f7f3;
+  background: #f9fafb;
   font-weight: 700;
   text-align: center;
-  color: var(--accent);
+  color: var(--ink);
   font-size: 0.84rem;
   letter-spacing: 0.03em;
 }
 
 tr.ttr-row {
-  background: #f2f8f5;
+  background: #f3f4f6;
 }
 
 tr.ttr-row td {
   font-weight: 700;
-  color: var(--accent);
+  color: var(--ink);
 }
 
 .table-note {
@@ -638,8 +641,8 @@ tr.ttr-row td {
 
 .bibtex-wrap {
   position: relative;
-  background: #17201b;
-  color: #e6efe9;
+  background: #111827;
+  color: #f3f4f6;
   border-radius: var(--radius);
   padding: 20px 22px;
   overflow-x: auto;
