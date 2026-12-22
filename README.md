@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://scholarslab-sui.github.io/Targeted-Trajectory-Repair/"><strong>Project Website</strong></a> &nbsp;·&nbsp;
-  <strong>arXiv (Coming Soon)</strong> &nbsp;·&nbsp;
+  <a href="https://arxiv.org/abs/2612.32777"><strong>arXiv:2612.32777</strong></a> &nbsp;·&nbsp;
   <a href="#code--release-roadmap"><strong>Release Roadmap</strong></a>
 </p>
 
@@ -25,7 +25,7 @@ Thank you for visiting and following **Targeted Trajectory Repair (TTR)**! We ar
 ## Code & Release Roadmap
 
 > **Note: Source code is not released in this repository yet.**  
-> This repository currently hosts the **project website, methodology figures, simulation repair demos, and real-world Franka Research 3 evaluation videos** (the full paper will be linked via arXiv once announced).
+> This repository currently hosts the **project website, methodology visuals, simulation repair demos, and real-world Franka Research 3 evaluation videos**; the full paper is available on **[arXiv:2612.32777](https://arxiv.org/abs/2612.32777)**.
 >
 > We are actively refining the implementation and extending TTR to **additional robot embodiments and manipulation setups**. Once our follow-up work on broader embodiment generalization is accepted, we plan to **open-source the complete, unified codebase together** here. Please star or watch this repository for updates!
 
@@ -76,6 +76,9 @@ Existing demonstration augmentation methods (e.g., MimicGen, DemoGen) generate a
   title     = {Targeted Trajectory Repair for Failure-Aware Demonstration Augmentation},
   author    = {Sui, Xinyang and Chen, Kuifan and Li, Mingyang and Xu, Haofan and Chen, Xinzhe and Sun, Haowen and Wu, Tianyang and Miao, Chenyang and Cui, Qiongjie and Chen, Xingyu and Liu, Zeyang and Lan, Xuguang},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
-  year      = {2027}
+  year      = {2027},
+  eprint    = {2612.32777},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO}
 }
 ```
