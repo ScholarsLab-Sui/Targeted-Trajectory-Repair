@@ -1,7 +1,7 @@
 # Targeted Trajectory Repair for Failure-Aware Demonstration Augmentation (TTR)
 
 <p align="center">
-  <strong>Accepted to AAAI 2027 (Main Technical Track)</strong>
+  <strong>Accepted to AAAI 2027 (Oral) &middot; Main Technical Track</strong>
 </p>
 
 <p align="center">
